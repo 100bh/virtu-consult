@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtu Consult — Radical Clarity.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --border: 3px solid #111111;
+    --border-thin: 1px solid #111111;
+    --color-bg: #ffffff;
+    --color-text: #111111;
+    --color-accent: #FFD600;
+    --color-blue: #0047FF;
+    --shadow: 6px 6px 0px #111111;
+    --shadow-sm: 4px 4px 0px #111111;
+    --shadow-lg: 8px 8px 0px #111111;
+    --font-head: 'Space Grotesk', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --ease: cubic-bezier(0.19, 1, 0.22, 1);
+    --max: 1280px;
+    --pad: 80px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-head);
+    background: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--color-bg);
+    border-bottom: var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--pad);
+    height: 64px;
+  }
+  .nav-logo {
+    font-weight: 700; font-size: 18px; letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo-mark {
+    width: 32px; height: 32px;
+    border: var(--border);
+    display: grid; place-items: center;
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px;
+    background: var(--color-text); color: var(--color-bg);
+  }
+  .nav-links {
+    display: flex; list-style: none;
+    border-left: var(--border);
+  }
+  .nav-links li a {
+    display: block; padding: 0 22px; height: 64px; line-height: 64px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; border-right: var(--border);
+    transition: background .1s, color .1s;
+  }
+  .nav-links li a:hover { background: var(--color-text); color: var(--color-bg); }
+  .nav-cta {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 0 24px; height: 40px;
+    border: var(--border); background: var(--color-accent);
+    box-shadow: var(--shadow-sm); cursor: crosshair;
+    transition: transform .1s, box-shadow .1s; font-weight: 600;
+  }
+  .nav-cta:hover { transform: translate(-3px,-3px); box-shadow: 7px 7px 0 #111; }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top: 64px;
+    min-height: calc(100vh - 64px);
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    border-bottom: var(--border);
+  }
+  .hero-left {
+    border-right: var(--border);
+    padding: 80px var(--pad);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 28px; height: 2px; background: var(--color-text);
+  }
+  .hero-h1 {
+    font-family: var(--font-display); font-weight: 900;
+    font-size: clamp(100px, 14vw, 210px);
+    line-height: .88; letter-spacing: -4px; text-transform: uppercase;
+    animation: slideUp 1s var(--ease) both;
+    margin: 40px 0;
+  }
+  .hero-h1 .outline {
+    -webkit-text-stroke: 3px var(--color-text); color: transparent; display: block;
+  }
+  .hero-bottom {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+  }
+  .hero-sub {
+    font-size: 18px; line-height: 1.65; max-width: 400px; font-weight: 400;
+    animation: fadeIn 1s .4s var(--ease) both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 18px 32px;
+    background: var(--color-accent); border: var(--border);
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: crosshair; white-space: nowrap;
+    transition: transform .12s var(--ease), box-shadow .12s var(--ease);
+    flex-shrink: 0;
+  }
+  .btn-primary:hover { transform: translate(-4px,-4px); box-shadow: 12px 12px 0 #111; }
+  .btn-primary:active { transform: translate(2px,2px); box-shadow: 3px 3px 0 #111; }
+  .arrow { font-size: 18px; transition: transform .15s; }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .hero-right {
+    padding: 48px 40px;
+    display: flex; flex-direction: column; gap: 0;
+    background: #f7f7f7;
+  }
+  .hero-stat {
+    border: var(--border); border-bottom: none;
+    padding: 24px 28px;
+    background: var(--color-bg);
+    transition: background .15s;
+  }
+  .hero-stat:last-child { border-bottom: var(--border); }
+  .hero-stat:hover { background: var(--color-accent); }
+  .stat-n {
+    font-family: var(--font-display); font-weight: 900;
+    font-size: 52px; line-height: 1; letter-spacing: -2px;
+  }
+  .stat-l {
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 2px; text-transform: uppercase; opacity: .45; margin-top: 4px;
+  }
+  .hero-quote {
+    margin-top: 24px;
+    border: var(--border);
+    padding: 24px;
+    background: var(--color-text);
+    color: var(--color-bg);
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-quote p { font-size: 15px; line-height: 1.6; font-weight: 400; font-style: italic; }
+  .hero-quote cite {
+    display: block; margin-top: 12px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; opacity: .45; font-style: normal;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    border-bottom: var(--border); height: 56px; overflow: hidden;
+    display: flex; align-items: center;
+    background: var(--color-text); color: var(--color-bg);
+  }
+  .ticker-inner {
+    display: flex; animation: ticker 30s linear infinite; white-space: nowrap;
+  }
+  .ticker-item {
+    padding: 0 40px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; flex-shrink: 0;
+    display: flex; align-items: center; gap: 40px;
+  }
+  .ticker-item::after { content: '◆'; color: var(--color-accent); font-size: 8px; }
+
+  /* ── MANIFESTO ── */
+  .manifesto {
+    display: grid; grid-template-columns: 3fr 9fr;
+    border-bottom: var(--border);
+  }
+  .manifesto-left {
+    border-right: var(--border); padding: 60px var(--pad) 60px 80px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .section-label {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg);
+  }
+  .manifesto-ghost {
+    font-family: var(--font-display); font-weight: 900; font-size: 100px;
+    color: transparent; -webkit-text-stroke: 1.5px #ddd; line-height: 1; letter-spacing: -2px;
+  }
+  .manifesto-right {
+    padding: 60px 80px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .section-pre {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; opacity: .4; margin-bottom: 28px;
+  }
+  .manifesto-text {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1.05; letter-spacing: -1.5px;
+  }
+  .manifesto-text em {
+    font-style: normal; border-bottom: 4px solid var(--color-accent);
+  }
+
+  /* ── ABOUT ── */
+  .about-strip {
+    display: grid; grid-template-columns: 4fr 8fr;
+    border-bottom: var(--border);
+  }
+  .about-visual {
+    border-right: var(--border);
+    background: var(--color-text);
+    display: grid; place-items: center;
+    position: relative; overflow: hidden; min-height: 400px;
+  }
+  .about-ghost {
+    font-family: var(--font-display); font-weight: 900; font-size: 180px;
+    color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.12);
+    letter-spacing: -6px; line-height: 1; user-select: none;
+  }
+  .about-badge {
+    position: absolute; bottom: 32px; left: 32px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: rgba(255,255,255,.3);
+  }
+  .about-content {
+    padding: 80px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .about-h2 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(28px, 3.5vw, 48px); line-height: 1.1; letter-spacing: -1px;
+    margin-bottom: 28px;
+  }
+  .about-p { font-size: 16px; line-height: 1.8; opacity: .6; max-width: 540px; }
+  .values-row {
+    display: flex; gap: 36px; padding-top: 48px;
+    border-top: var(--border); margin-top: 48px;
+  }
+  .val { display: flex; flex-direction: column; gap: 6px; }
+  .val-n { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; opacity: .3; }
+  .val-name { font-weight: 700; font-size: 15px; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: grid; grid-template-columns: 1fr 1fr; border-bottom: var(--border);
+  }
+  .sh-left { padding: 60px var(--pad); border-right: var(--border); }
+  .sh-right { padding: 60px 80px; display: flex; align-items: flex-end; }
+  .section-num {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; opacity: .35; margin-bottom: 16px;
+  }
+  .section-h2 {
+    font-family: var(--font-display); font-weight: 900;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: .9; letter-spacing: -2px; text-transform: uppercase;
+  }
+  .section-desc { font-size: 16px; line-height: 1.7; opacity: .6; max-width: 420px; }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .svc {
+    border-right: var(--border); padding: 48px 36px;
+    display: flex; flex-direction: column; gap: 20px;
+    position: relative; overflow: hidden; transition: background .15s;
+  }
+  .svc:last-child { border-right: none; }
+  .svc:hover { background: #f8f8f8; }
+  .svc::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--color-accent); transform: scaleX(0); transform-origin: left;
+    transition: transform .25s var(--ease);
+  }
+  .svc:hover::after { transform: scaleX(1); }
+  .svc-icon {
+    width: 44px; height: 44px; border: var(--border);
+    display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+  }
+  .svc-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; opacity: .3; }
+  .svc-name { font-weight: 700; font-size: 19px; line-height: 1.2; letter-spacing: -.3px; }
+  .svc-desc { font-size: 14px; line-height: 1.65; opacity: .6; flex: 1; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border: var(--border);
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; cursor: crosshair;
+    background: var(--color-bg); box-shadow: var(--shadow-sm);
+    transition: transform .1s, box-shadow .1s, background .1s, color .1s;
+    align-self: flex-start;
+  }
+  .btn-ghost:hover {
+    transform: translate(-3px,-3px); box-shadow: 7px 7px 0 #111;
+    background: var(--color-text); color: var(--color-bg);
+  }
+
+  /* ── WORK ── */
+  .work-item {
+    display: grid; grid-template-columns: 1fr 2fr 1fr;
+    border-bottom: var(--border); min-height: 160px;
+    align-items: center; cursor: crosshair; transition: background .12s;
+  }
+  .work-item:last-child { border-bottom: none; }
+  .work-item:hover { background: var(--color-text); color: var(--color-bg); }
+  .work-item:hover .work-tag { border-color: rgba(255,255,255,.25); }
+  .work-item:hover .work-arrow { color: var(--color-accent); }
+  .work-meta { padding: 36px 48px 36px var(--pad); border-right: var(--border); }
+  .work-tag {
+    display: inline-block; border: var(--border-thin); padding: 4px 10px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; opacity: .55; margin-bottom: 10px;
+  }
+  .work-client { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: .4; }
+  .work-title {
+    padding: 36px 48px; border-right: var(--border);
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(22px, 2.8vw, 38px); letter-spacing: -1px; line-height: 1.1;
+  }
+  .work-result { padding: 36px 48px; display: flex; flex-direction: column; gap: 4px; }
+  .work-kpi {
+    font-family: var(--font-display); font-weight: 900;
+    font-size: 52px; line-height: 1; letter-spacing: -2px;
+  }
+  .work-kpi-l {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; opacity: .4;
+  }
+  .work-arrow { font-size: 26px; margin-top: 8px; display: inline-block; transition: transform .15s; }
+  .work-item:hover .work-arrow { transform: translate(6px,-6px); }
+
+  /* ── INSIGHTS ── */
+  .insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .ins-card {
+    border-right: var(--border); padding: 48px 48px 48px 60px;
+    display: flex; flex-direction: column; gap: 20px;
+    cursor: crosshair; transition: background .12s;
+  }
+  .ins-card:last-child { border-right: none; }
+  .ins-card:hover { background: #f4f4f4; }
+  .ins-date { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: .4; }
+  .ins-title { font-weight: 700; font-size: 22px; line-height: 1.25; letter-spacing: -.3px; flex: 1; }
+  .ins-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; padding: 6px 12px; border: var(--border);
+    align-self: flex-start; font-weight: 500;
+    transition: background .1s, color .1s, box-shadow .1s;
+    box-shadow: var(--shadow-sm);
+  }
+  .ins-card:hover .ins-tag { background: var(--color-accent); }
+
+  /* ── CONTACT ── */
+  .contact {
+    border-bottom: var(--border);
+    display: grid; grid-template-columns: 5fr 7fr; min-height: 560px;
+  }
+  .contact-left {
+    border-right: var(--border); padding: 80px var(--pad);
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--color-text); color: var(--color-bg);
+  }
+  .contact-h2 {
+    font-family: var(--font-display); font-weight: 900;
+    font-size: clamp(72px, 9vw, 128px); line-height: .88;
+    letter-spacing: -4px; text-transform: uppercase;
+  }
+  .contact-h2 span { color: var(--color-accent); display: block; }
+  .contact-details { display: flex; flex-direction: column; gap: 24px; }
+  .cd-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: .35; }
+  .cd-val { font-size: 16px; font-weight: 500; margin-top: 4px; }
+  .contact-right { padding: 80px; display: flex; flex-direction: column; }
+  .form-head { font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; opacity: .35; margin-bottom: 48px; }
+  .fg { border-bottom: var(--border); padding: 24px 0; display: flex; flex-direction: column; gap: 8px; }
+  .fg:first-of-type { border-top: var(--border); }
+  .fl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; opacity: .35; }
+  .fi, .fta {
+    background: transparent; border: none; outline: none;
+    font-family: var(--font-head); font-size: 18px; font-weight: 500;
+    color: var(--color-text); width: 100%; resize: none; cursor: crosshair;
+  }
+  .fg:focus-within { background: #f5f5f5; padding-left: 16px; margin: 0 -16px; padding-right: 16px; }
+  .fta { min-height: 90px; }
+  .form-sub { margin-top: 36px; align-self: flex-start; }
+
+  /* ── FOOTER ── */
+  footer { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: var(--border); }
+  .fc { padding: 48px 40px; border-right: var(--border); display: flex; flex-direction: column; gap: 12px; }
+  .fc:last-child { border-right: none; }
+  .fc-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; opacity: .3; margin-bottom: 4px; }
+  .fl-link { font-size: 15px; font-weight: 500; opacity: .65; transition: opacity .1s; display: block; }
+  .fl-link:hover { opacity: 1; }
+  .footer-bottom {
+    padding: 24px var(--pad); display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-copy { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; opacity: .35; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); } to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── CURSOR ── */
+  #cursor-dot {
+    pointer-events: none; position: fixed; top: 0; left: 0;
+    width: 12px; height: 12px;
+    background: var(--color-accent); border: 2px solid var(--color-text);
+    z-index: 9999; transform: translate(-50%,-50%);
+    transition: width .15s, height .15s, background .15s;
+    border-radius: 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    :root { --pad: 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 48px 24px; }
+    .manifesto { grid-template-columns: 1fr; }
+    .manifesto-left { display: none; }
+    .manifesto-right { padding: 48px 24px; }
+    .about-strip { grid-template-columns: 1fr; }
+    .about-visual { min-height: 140px; border-right: none; border-bottom: var(--border); }
+    .about-content { padding: 48px 24px; }
+    .values-row { flex-wrap: wrap; gap: 20px; }
+    .section-header { grid-template-columns: 1fr; }
+    .sh-left { border-right: none; border-bottom: var(--border); }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .svc { border-bottom: var(--border); }
+    .work-item { grid-template-columns: 1fr; }
+    .work-meta, .work-title { border-right: none; border-bottom: var(--border); }
+    .insights-grid { grid-template-columns: 1fr; }
+    .ins-card { border-right: none; border-bottom: var(--border); }
+    .contact { grid-template-columns: 1fr; }
+    .contact-left { border-right: none; border-bottom: var(--border); }
+    footer { grid-template-columns: 1fr 1fr; }
+    .fc:nth-child(even) { border-right: none; }
+    .fc:nth-child(n+3) { border-top: var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor-dot"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">VC</div>
+    Virtu Consult
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Audit →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Strategic Consultation — Est. 2019</div>
+    <h1 class="hero-h1">
+      RADICAL<br>
+      <span class="outline">CLARITY.</span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">We eliminate structural ambiguity from the world's most complex organisations. Not with jargon — with precision.</p>
+      <a href="#contact" class="btn-primary">
+        Book a Free Audit <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat">
+      <div class="stat-n">97%</div>
+      <div class="stat-l">Client Retention Rate</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-n">$2.4B</div>
+      <div class="stat-l">Capital Influenced</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-n">14</div>
+      <div class="stat-l">Industries Served</div>
+    </div>
+    <div class="hero-quote">
+      <p>"The cleanest strategic minds we have ever worked with. Results in weeks, not quarters."</p>
+      <cite>— CFO, Fortune 500 Client · New York</cite>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Corporate Strategy</span>
+    <span class="ticker-item">M&amp;A Advisory</span>
+    <span class="ticker-item">Operational Restructuring</span>
+    <span class="ticker-item">Risk Architecture</span>
+    <span class="ticker-item">Market Entry</span>
+    <span class="ticker-item">Capital Allocation</span>
+    <span class="ticker-item">Board Advisory</span>
+    <span class="ticker-item">Transformation Programs</span>
+    <span class="ticker-item">Corporate Strategy</span>
+    <span class="ticker-item">M&amp;A Advisory</span>
+    <span class="ticker-item">Operational Restructuring</span>
+    <span class="ticker-item">Risk Architecture</span>
+    <span class="ticker-item">Market Entry</span>
+    <span class="ticker-item">Capital Allocation</span>
+    <span class="ticker-item">Board Advisory</span>
+    <span class="ticker-item">Transformation Programs</span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="about">
+  <div class="manifesto-left">
+    <span class="section-label">Manifesto</span>
+    <div class="manifesto-ghost">01</div>
+  </div>
+  <div class="manifesto-right reveal">
+    <div class="section-pre">01 / Our Philosophy</div>
+    <p class="manifesto-text">
+      Most consultants sell <em>complexity</em>.<br>
+      We sell its <em>removal</em>.
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-strip">
+  <div class="about-visual">
+    <div class="about-ghost">VC</div>
+    <div class="about-badge">Est. 2019 / Zürich</div>
+  </div>
+  <div class="about-content reveal">
+    <div>
+      <h2 class="about-h2">Structural problem solvers embedded in the world's most complex organisations.</h2>
+      <p class="about-p">Virtu Consult was founded on a simple belief: the best strategy is one that removes every degree of unnecessary friction. We work at the intersection of organisational design, capital strategy, and operational excellence — delivering clarity where others deliver slide decks.</p>
+    </div>
+    <div class="values-row">
+      <div class="val"><span class="val-n">01/</span><span class="val-name">Precision</span></div>
+      <div class="val"><span class="val-n">02/</span><span class="val-name">Rigour</span></div>
+      <div class="val"><span class="val-n">03/</span><span class="val-name">Integrity</span></div>
+      <div class="val"><span class="val-n">04/</span><span class="val-name">Brevity</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="sh-left">
+      <div class="section-num">02 / Services</div>
+      <h2 class="section-h2">WE SOLVE<br>STRUCTURAL<br>PROBLEMS.</h2>
+    </div>
+    <div class="sh-right">
+      <p class="section-desc">From capital structure to cultural misalignment — if it is holding your organisation back, we dismantle it with precision.</p>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="svc reveal">
+      <div class="svc-icon">⬛</div>
+      <div><div class="svc-num">01/</div><div class="svc-name">Corporate Strategy</div></div>
+      <p class="svc-desc">Long-range positioning, competitive moat analysis, and portfolio rationalisation for complex multi-unit enterprises.</p>
+      <a href="#contact" class="btn-ghost">Learn More →</a>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">◼</div>
+      <div><div class="svc-num">02/</div><div class="svc-name">M&amp;A Advisory</div></div>
+      <p class="svc-desc">Pre-deal strategic validation, integration architecture, and post-merger value capture — end to end.</p>
+      <a href="#contact" class="btn-ghost">Learn More →</a>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">▪</div>
+      <div><div class="svc-num">03/</div><div class="svc-name">Operational Design</div></div>
+      <p class="svc-desc">Process re-architecture, cost structure audits, and operating model transformation rooted in measurable outcomes.</p>
+      <a href="#contact" class="btn-ghost">Learn More →</a>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">■</div>
+      <div><div class="svc-num">04/</div><div class="svc-name">Board Advisory</div></div>
+      <p class="svc-desc">Independent strategic counsel, governance design, and executive alignment at the most senior levels.</p>
+      <a href="#contact" class="btn-ghost">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" style="border-top: var(--border); border-bottom: var(--border);">
+  <div class="section-header">
+    <div class="sh-left">
+      <div class="section-num">03 / Case Studies</div>
+      <h2 class="section-h2">THE<br>WORK.</h2>
+    </div>
+    <div class="sh-right">
+      <p class="section-desc">Selected engagements. Real numbers. No hypotheticals.</p>
+    </div>
+  </div>
+  <div class="work-item reveal">
+    <div class="work-meta">
+      <div class="work-tag">Healthcare</div>
+      <div class="work-client">MediGen Pharma</div>
+    </div>
+    <div class="work-title">Distribution Agreement Restructuring &amp; IP Legal Framework</div>
+    <div class="work-result">
+      <div class="work-kpi">$1.5M</div>
+      <div class="work-kpi-l">Revenue Increase</div>
+      <div class="work-arrow">↗</div>
+    </div>
+  </div>
+  <div class="work-item reveal">
+    <div class="work-meta">
+      <div class="work-tag">FinTech</div>
+      <div class="work-client">Meridian Capital</div>
+    </div>
+    <div class="work-title">Pre-IPO Capital Structure Optimisation &amp; Board Formation</div>
+    <div class="work-result">
+      <div class="work-kpi">+340%</div>
+      <div class="work-kpi-l">Valuation Growth</div>
+      <div class="work-arrow">↗</div>
+    </div>
+  </div>
+  <div class="work-item reveal">
+    <div class="work-meta">
+      <div class="work-tag">Manufacturing</div>
+      <div class="work-client">Volker AG</div>
+    </div>
+    <div class="work-title">Pan-European Market Entry Strategy &amp; Operational Rollout</div>
+    <div class="work-result">
+      <div class="work-kpi">7 Mkts</div>
+      <div class="work-kpi-l">Launched in 18 Months</div>
+      <div class="work-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights" style="border-bottom: var(--border);">
+  <div class="section-header">
+    <div class="sh-left">
+      <div class="section-num">04 / Insights</div>
+      <h2 class="section-h2">FIELD<br>NOTES.</h2>
+    </div>
+    <div class="sh-right">
+      <p class="section-desc">Perspectives from the front lines. Published when we have something worth saying.</p>
+    </div>
+  </div>
+  <div class="insights-grid">
+    <div class="ins-card reveal">
+      <div class="ins-date">12 Feb 2026</div>
+      <div class="ins-title">Why Most Post-Merger Integration Plans Fail Before the Ink Dries</div>
+      <div class="ins-tag">M&amp;A ↗</div>
+    </div>
+    <div class="ins-card reveal">
+      <div class="ins-date">04 Jan 2026</div>
+      <div class="ins-title">The Operating Model Audit: A Framework for Finding Hidden Friction</div>
+      <div class="ins-tag">Operations ↗</div>
+    </div>
+    <div class="ins-card reveal">
+      <div class="ins-date">18 Nov 2025</div>
+      <div class="ins-title">Capital Allocation in Uncertainty: How the Best CFOs Think Differently</div>
+      <div class="ins-tag">Finance ↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <div>
+      <div class="section-num" style="color:rgba(255,255,255,.3);margin-bottom:32px;">05 / Contact</div>
+      <h2 class="contact-h2">LET'S<br><span>TALK.</span></h2>
+    </div>
+    <div class="contact-details">
+      <div><div class="cd-label">Email</div><div class="cd-val">hello@virtu-consult.io</div></div>
+      <div><div class="cd-label">Headquarters</div><div class="cd-val">Bahnhofstrasse 42, Zürich</div></div>
+      <div><div class="cd-label">Response Time</div><div class="cd-val">Within 24 hours</div></div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="form-head">Start a Conversation</div>
+    <div class="fg"><label class="fl">Your Name</label><input class="fi" type="text" placeholder="Full name"></div>
+    <div class="fg"><label class="fl">Organisation</label><input class="fi" type="text" placeholder="Company or institution"></div>
+    <div class="fg"><label class="fl">Email Address</label><input class="fi" type="email" placeholder="you@company.com"></div>
+    <div class="fg"><label class="fl">What's the Problem?</label><textarea class="fta" placeholder="Describe the structural challenge you're facing…"></textarea></div>
+    <div class="form-sub">
+      <button class="btn-primary">Send Message <span class="arrow">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc">
+    <div class="nav-logo" style="margin-bottom:8px;"><div class="nav-logo-mark">VC</div>Virtu Consult</div>
+    <p style="font-size:13px;opacity:.45;line-height:1.65;margin-top:4px;">Radical clarity for complex organisations.<br>Zürich · London · Singapore.</p>
+  </div>
+  <div class="fc">
+    <div class="fc-label">Services</div>
+    <a href="#services" class="fl-link">Corporate Strategy</a>
+    <a href="#services" class="fl-link">M&amp;A Advisory</a>
+    <a href="#services" class="fl-link">Operational Design</a>
+    <a href="#services" class="fl-link">Board Advisory</a>
+  </div>
+  <div class="fc">
+    <div class="fc-label">Company</div>
+    <a href="#about" class="fl-link">About</a>
+    <a href="#work" class="fl-link">Case Studies</a>
+    <a href="#insights" class="fl-link">Insights</a>
+    <a href="#contact" class="fl-link">Contact</a>
+  </div>
+  <div class="fc">
+    <div class="fc-label">Connect</div>
+    <a href="#" class="fl-link">LinkedIn</a>
+    <a href="#" class="fl-link">Twitter / X</a>
+    <a href="#" class="fl-link">Privacy Policy</a>
+    <a href="mailto:hello@virtu-consult.io" class="fl-link">hello@virtu-consult.io</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2026 Virtu Consult AG — All rights reserved.</span>
+  <span class="footer-copy">Registered in Switzerland · CH-020.3.046.376-2</span>
+</div>
+
+<script>
+  // Cursor
+  const dot = document.getElementById('cursor-dot');
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function loop() {
+    dot.style.left = mx + 'px';
+    dot.style.top  = my + 'px';
+    requestAnimationFrame(loop);
+  })();
+
+  const interactives = document.querySelectorAll('a, button, .work-item, .ins-card, .svc');
+  interactives.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      dot.style.width = '28px'; dot.style.height = '28px';
+      dot.style.background = '#111'; dot.style.borderColor = '#FFD600';
+    });
+    el.addEventListener('mouseleave', () => {
+      dot.style.width = '12px'; dot.style.height = '12px';
+      dot.style.background = '#FFD600'; dot.style.borderColor = '#111';
+    });
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4 * 0.08) + 's';
+    obs.observe(el);
+  });
+
+  // Work item hover keeps border visible
+  document.querySelectorAll('.work-item').forEach(item => {
+    const cells = item.querySelectorAll('.work-meta, .work-title');
+    item.addEventListener('mouseenter', () => cells.forEach(c => c.style.borderColor = 'rgba(255,255,255,0.2)'));
+    item.addEventListener('mouseleave', () => cells.forEach(c => c.style.borderColor = ''));
+  });
+</script>
+
+</body>
+</html>
